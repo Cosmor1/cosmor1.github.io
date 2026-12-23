@@ -1,13 +1,31 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.ico"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="touch.png"><title>Eoin | Server: Minecraft!</title><link rel="stylesheet" href="style.css"><body><header><nav><a class="brand" aria-label="Eoin home" href="index.html"><svg width="38" height="38" viewBox="0 0 10 10" aria-hidden="true"><path fill="#83e2ca" d="M0 0h10v2H3v2h5v2H3v2h7v2H0Z"/><path fill="#fff" d="M0 0h9v1H2v3H0zm0 4h7v1H2v3H0zm0 4h9v1H0z"/></svg>Eoin</a><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="notes.html">Notes</a><a href="links.html">Links</a></nav></header><figure class="" style="background-image:url(assets/Cherry.webp)"><section><a class="back" href="projects.html">← Back to Projects</a><h1>Server: Minecraft!</h1></section></figure>
-<main class="journal minecraft">
+<style>
+#worlds{width:94%;max-width:1440px;margin:auto;padding:32px 0 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#worlds a{display:block;min-width:0;color:#14373c;background:#fffefa;border:3px solid #b9e3d6;border-radius:18px;padding:9px 9px 13px;text-align:center;font:600 15px/1.35 system-ui;text-decoration:none;overflow-wrap:anywhere}
+#worlds a:nth-child(6n+2){border-color:#c4dcf6}
+#worlds a:nth-child(6n+3){border-color:#f4ceda}
+#worlds a:nth-child(6n+4){border-color:#f5d8b9}
+#worlds a:nth-child(6n+5){border-color:#d9cff5}
+#worlds a:nth-child(6n+6){border-color:#d3e7b9}
+#worlds a:hover{color:#12695e;box-shadow:0 5px 14px #12363d18}
+@media(max-width:900px){#worlds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#worlds span{display:block;position:relative;height:0;padding-top:62.5%;overflow:hidden;border-radius:10px;background:#dce5dd;margin-bottom:11px}
+#worlds img{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover}
 
-<!-- Copy a button line below this comment. Change the filename and caption. Put the image in assets/. -->
-<button><img loading="lazy" src="assets/Cottage.webp" alt="">Riverside cottage</button>
-<button><img loading="lazy" src="assets/Tower.webp" alt="">Forest tower</button>
-<button><img loading="lazy" src="assets/Cherry.webp" alt="">Cherry grove</button>
-<button><img loading="lazy" src="assets/Mushroom.webp" alt="">Mushroom ridge</button>
-<button><img loading="lazy" src="assets/Pavilion.webp" alt="">Lakeside pavilion</button>
-<button><img loading="lazy" src="assets/Wave.webp" alt="">Clifftop greeting</button>
-<button><img loading="lazy" src="assets/HotSpring.webp" alt="">Hot spring</button>
+@media(max-width:560px){#worlds{grid-template-columns:minmax(0,1fr);width:92%;row-gap:24px}}
+#photoView{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;background:#031819ed;display:flex;align-items:center;justify-content:center}
+#photoView img{max-width:94vw;max-height:90vh;cursor:zoom-out}
+#photoView button{position:absolute;top:12px;right:12px;color:white;background:#09292f}
+</style>
+<main id="worlds">
+
+<!-- Copy a link line below this comment. Change both copies of the filename and caption. Put the image in assets/. -->
+<a href="assets/Cottage.webp"><span><img src="assets/Cottage.webp" alt=""></span>Riverside cottage</a>
+<a href="assets/Tower.webp"><span><img src="assets/Tower.webp" alt=""></span>Forest tower</a>
+<a href="assets/Cherry.webp"><span><img src="assets/Cherry.webp" alt=""></span>Cherry grove</a>
+<a href="assets/Mushroom.webp"><span><img src="assets/Mushroom.webp" alt=""></span>Mushroom ridge</a>
+<a href="assets/Pavilion.webp"><span><img src="assets/Pavilion.webp" alt=""></span>Lakeside pavilion</a>
+<a href="assets/Wave.webp"><span><img src="assets/Wave.webp" alt=""></span>Clifftop greeting</a>
+<a href="assets/HotSpring.webp"><span><img src="assets/HotSpring.webp" alt=""></span>Hot spring</a>
 </main>
-<footer><div>Eoin Sun | Portfolio<a href="https://github.com/Braryl">GitHub ↗</a></div></footer><script src="gallery.js"></script></body></html>
+<footer><div>Eoin Sun | Portfolio<a href="https://github.com/Braryl">GitHub ↗</a></div></footer><script src="worlds.js"></script></body></html>
