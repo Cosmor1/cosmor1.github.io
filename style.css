@@ -47,3 +47,28 @@ small,.tile b,.pair{color:#12695e}
 .stage button{padding:8px 16px;border-radius:24px;font-size:14px}
 @media(max-width:950px){.types{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:740px){.showcase{display:block}.story{display:contents}.stage{max-width:255px;margin:18px auto}.types{grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}.types button{flex-direction:column;font-size:13px;padding:8px 1px;gap:4px}.caption{min-height:0}.types svg{width:24px}}
+
+.band{padding:6%;font:italic 1000 clamp(64px,15vw,192px)/.83 system-ui;letter-spacing:-.08em;background:repeating-radial-gradient(circle at 85% 50%,#133f43 0 8px,#0b3236 9px 12px);color:#fff8df;border-radius:20px}.band small,.band span{color:#ff9968}.band small{margin-bottom:32px}
+@media(min-width:1060px){.portfolio{grid-template-columns:repeat(12,1fr)}.portfolio .tile{grid-column:span 3}.portfolio .tile:nth-child(-n+3){grid-column:span 4}}
+
+.journal{max-width:850px;padding-top:clamp(22px,4vw,48px)}
+.journal article{margin:0 0 32px;overflow-wrap:anywhere}
+.journal img{display:block;width:100%;height:auto}
+.journal.minecraft article{padding:0}
+.journal.minecraft article p{margin:0;padding:16px 22px;font-size:17px;max-width:none;line-height:1.55}
+.journal.notes img{margin:20px 0;border-radius:10px}
+@media(max-width:580px){.journal{width:92%}.journal.minecraft article p{padding:12px 15px;font-size:16px}.journal article{margin-bottom:20px}}
+
+.ig{max-width:1080px}.ig h2{font-size:clamp(26px,3vw,37px);max-width:36ch}
+.ig article{padding:clamp(18px,3vw,36px)}.ig .field p,.ig p{max-width:75ch;font-size:17px}
+.ig h3{overflow-wrap:anywhere}.ig .tile{border-top:7px solid var(--accent)}
+.ig .tile div{padding:23px}.ig .tile p{line-height:1.5}
+.ig .tile b{padding-top:12px;border-top:1px solid #dae7e3}
+.ig .compare{background:#e3f2ed;border-left:5px solid #246858}
+.ig a:not(.tile){color:#116255;text-decoration:underline;text-underline-offset:4px}
+.ig .tag{display:inline-block;background:#e2efeb;padding:5px 12px;border-radius:14px;margin:4px;font-size:15px}
+.ig .review{margin-top:28px}.ig .review p{color:#514566}
+.ig .field{padding:17px 0}.ig .field h3{font-size:20px}
+.ig .field:last-child{padding-bottom:0}.ig .field:first-child{padding-top:0}
+.ig .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.ig .grid{grid-template-columns:1fr}}
