@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.ico"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="touch.png"><title>Eoin | Band: HEY YOU</title><link rel="stylesheet" href="style.css"><body><header><nav><a class="brand" aria-label="Eoin home" href="index.html"><svg width="38" height="38" viewBox="0 0 10 10" aria-hidden="true"><path fill="#83e2ca" d="M0 0h10v2H3v2h5v2H3v2h7v2H0Z"/><path fill="#fff" d="M0 0h9v1H2v3H0zm0 4h7v1H2v3H0zm0 4h9v1H0z"/></svg>Eoin</a><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="notes.html">Notes</a><a href="links.html">Links</a></nav></header><figure class="" style="background-image:url(assets/Mushroom.webp)"><section><a class="back" href="projects.html">← Back to Projects</a><h1>Band: HEY YOU</h1></section></figure><main><div class="band"><small>My band</small>HEY<br>YOU<span>✦</span></div></main><footer><div>Eoin Sun | Portfolio<a href="https://github.com/cosmor1">GitHub ↗</a></div></footer></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.ico"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="touch.png"><title>Eoin | HEY YOU</title><link rel="stylesheet" href="style.css"><style>
+.gig{display:grid;grid-template-columns:44% 1fr;background:#fffef9;border:1px solid #d3e0d9;border-radius:20px;overflow:hidden;margin:24px 0 50px;color:#12353a}
+.gig>img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;min-height:0;max-height:540px}
+.gig>div{padding:clamp(22px,4vw,55px);align-self:center}
+.gig h2{font-size:clamp(26px,3vw,42px);line-height:1.09;letter-spacing:-.04em;margin:0}
+.gig time{display:block;font-size:18px;color:#287262;letter-spacing:0;margin:14px 0 24px}
+.gig p{line-height:1.6;font-size:18px}.gig .songs{border-block:1px solid #dae3da;padding:14px 0;margin:24px 0;font-size:16px}
+.gig button,#album button{cursor:pointer;border:0;background:#123d40;color:#fff;border-radius:40px;padding:13px 22px;font:bold 16px Arial;width:auto;height:auto}
+.gig button:hover,#album button:hover{background:#217a70}
+#album{background:#0b2428;color:white;border:none;border-radius:16px;width:min(96vw,1100px);padding:14px;max-height:96dvh}
+#album::backdrop{background:#021518eb}
+#album .tools{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#album button{padding:9px 15px}
+#album img{display:block;width:100%;height:66vh;height:64dvh;object-fit:contain;margin:12px auto}
+#album .strip{display:flex;justify-content:center;gap:6px;margin-top:12px}
+#album .strip button{width:14%;max-width:82px;border-radius:7px;aspect-ratio:1.4;background-size:cover;background-position:center 34%;padding:0;opacity:.65}
+#album .strip [aria-current=true]{outline:2px solid #94f0d6;opacity:1}
+body:has(#album[open]){overflow:hidden}
+@media(max-width:740px){.gig{grid-template-columns:1fr}.gig>img{height:auto;aspect-ratio:1.2}#album img{height:56dvh}}
+</style><body><header><nav><a class="brand" aria-label="Eoin home" href="index.html"><svg width="38" height="38" viewBox="0 0 10 10" aria-hidden="true"><path fill="#83e2ca" d="M0 0h10v2H3v2h5v2H3v2h7v2H0Z"/><path fill="#fff" d="M0 0h9v1H2v3H0zm0 4h7v1H2v3H0zm0 4h9v1H0z"/></svg>Eoin</a><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="notes.html">Notes</a><a href="links.html">Links</a></nav></header>
+<main>
+<a href="projects.html" style="font-weight:bold">← Back to Projects</a>
+<h1 style="color:#12353a;margin:22px 0;line-height:1;letter-spacing:-.06em;font-size:clamp(52px,7vw,96px)">HEY YOU</h1>
+<div class="gig">
+<img src="assets/hey-you/gate.webp" alt="All four members of HEY YOU at the school gate">
+<div>
+<h2>LIVE at Daystar Academy <time datetime="2026-10-24">- October 24th, 2026</time></h2>
+<p>4 boys coming back to their old primary school with two Oasis songs and an awesome first performance!</p>
+<p class="songs"><strong>Oasis</strong> &nbsp; / &nbsp; Acquiesce &nbsp; · &nbsp; Hello</p>
+<button id="view" aria-haspopup="dialog">View Gallery</button>
+</div></div>
+<dialog id="album" aria-label="HEY YOU at Daystar Academy">
+<div class="tools"><strong>HEY YOU · Daystar Academy</strong><button id="exit" aria-label="Close gallery">✕</button></div>
+<img id="photo" alt="">
+<div class="tools"><button id="prev" aria-label="Previous photo">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next photo">→</button></div>
+<div class="strip"></div></dialog></main>
+<script>
+const photos = [
+["assets/hey-you/gate.webp","At the school gate"],
+["assets/hey-you/stage.webp","Vocals and guitar"],
+["assets/hey-you/vocals.webp","At the microphone"],
+["assets/hey-you/audience.webp","From the audience"],
+["assets/hey-you/tambourine.webp","Tambourine on stage"],
+["assets/hey-you/group.webp","Group portrait"]
+];
+const el=id=>document.getElementById(id), album=el('album'), photo=el('photo');
+let current=0,start=0;
+const thumbs=photos.map(([url,label],i)=>{
+ const btn=document.createElement('button');
+ btn.style.backgroundImage='url('+url+')';
+ btn.setAttribute('aria-label',label);
+ btn.onclick=()=>show(i);
+ album.querySelector('.strip').append(btn);
+ return btn;
+});
+function show(i){
+ current=(i+photos.length)%photos.length;
+ const [url,label]=photos[current];
+ photo.src=url;photo.alt=label;
+ el('count').textContent=(current+1)+' / '+photos.length;
+ thumbs.forEach((b,j)=>b.setAttribute('aria-current',String(j===current)));
+}
+el('view').onclick=()=>{show(0);album.showModal()};
+el('exit').onclick=()=>album.close();
+el('prev').onclick=()=>show(current-1);
+el('next').onclick=()=>show(current+1);
+album.onkeydown=e=>{if(e.key==='ArrowLeft') show(current-1);if(e.key==='ArrowRight')show(current+1)};
+photo.ontouchstart=e=>start=e.touches[0].clientX;
+photo.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)show(current-Math.sign(dx))};
+</script>
+<footer><div>Eoin Sun | Portfolio<a href="https://github.com/cosmor1">GitHub ↗</a></div></footer></body></html>
